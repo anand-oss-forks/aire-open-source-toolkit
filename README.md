@@ -95,6 +95,18 @@ The brief includes tested page counts, grouped findings, rule-based priorities, 
 
 See the [client review workflow](docs/client-workflow.md) and [synthetic sample](demo/client-summary.md). The default brief is unbranded by service providers and has no sales link. An optional `--aire-services` flag adds a normal website link to AIRE Digital Studio, with no tracking, automatic transmission or payment.
 
+## 5. AIRE Repair (preview)
+
+Capture a reproducible repair baseline, use an authorized coding agent to propose a minimal fix, then check that selected findings are resolved without introducing new or increased findings or silently removing HTML pages:
+
+```sh
+python aire_repair.py capture examples > repair-baseline.json
+python aire_repair.py verify examples repair-baseline.json
+python aire_repair.py replay demo/repair/empty-explicit-label.json
+```
+
+The synthetic replay example demonstrates a known scanner bug in issue #1 and is expected to fail until the relevant scanner fix is present. Reports stay local by default; no source code is sent to an AI and no patch is applied automatically. See the [repair workflow](docs/repair-workflow.md) for scope, target selection, safety and the regression case contract.
+
 ## Scope and limitations
 
 - Static, best-effort checks: not a comprehensive security audit, SEO score or accessibility certification.
@@ -120,3 +132,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for reproducible bug reports and tests, [
 Initial public project; no claims of established adoption. This repo is independent of AIRE Digital Studio's private projects and contains original toolkit code and synthetic examples only.
 
 MIT license — see [LICENSE](LICENSE).
+
