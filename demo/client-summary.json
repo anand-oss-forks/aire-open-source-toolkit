@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "generator": "aire-client",
+  "toolkit_version": "1.3.0",
+  "review_status": "review-needed",
+  "summary": {
+    "pages_checked": 1,
+    "findings": 6,
+    "high": 2,
+    "medium": 3,
+    "low": 1
+  },
+  "areas": [
+    {
+      "category": "links",
+      "area": "Links and assets",
+      "findings": 3,
+      "suggested_scope": "Review broken local links and assets; verify target pages and deployment paths."
+    },
+    {
+      "category": "accessibility",
+      "area": "Accessibility hints",
+      "findings": 2,
+      "suggested_scope": "Review text alternatives, form labels and duplicate IDs; test keyboard interaction manually."
+    },
+    {
+      "category": "metadata",
+      "area": "Page metadata",
+      "findings": 1,
+      "suggested_scope": "Review titles, descriptions, document language and viewport settings."
+    }
+  ],
+  "comparison": null,
+  "suggested_next_steps": [
+    "Agree on the authorized site scope and review detailed evidence privately.",
+    "Prioritize fixes, agree on deliverables, and verify the actual site in a browser.",
+    "Rerun the same scan after changes and compare results before accepting the work."
+  ],
+  "limitations": [
+    "This is a local static-HTML review, not a live website, security, SEO or accessibility certification.",
+    "Priority is a rule-based review hint, not measured business impact or formal severity.",
+    "Finding counts are occurrences, not the number of affected pages. No revenue, conversion or ranking gains are estimated.",
+    "Reports omit scan-derived file names, paths, line numbers, URLs, evidence and finding IDs. Review aggregate counts before sharing."
+  ],
+  "quote_request": null
+}

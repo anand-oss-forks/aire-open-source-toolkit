@@ -36,3 +36,5 @@ jobs:
       - run: python aire_sitemap.py examples --base-url https://example.com/
       - run: python aire_agent.py examples
       - run: python aire_agent.py examples --format html > review.html
+      - run: python aire_client.py examples --format html > client-review.html
+      - run: python aire_client.py demo/site --format json --aire-services > client-demo.json

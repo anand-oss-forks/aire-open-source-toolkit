@@ -13,3 +13,7 @@ This public toolkit is offline-first and uses Python 3.10+ and the standard libr
 The report contains deterministic rule-based hints, not generated AI reasoning. It never writes fixes or sends files to a model. Share reports only with permission, and remove sensitive paths before uploading anywhere.
 
 See [docs/agent-integration.md](docs/agent-integration.md) for the JSON contract and examples.
+
+## Client-facing reports
+
+Use `python aire_client.py <authorized-root> --format markdown` for a minimized, aggregate-only brief. Keep detailed reports private. Do not claim actual sales, guaranteed outcomes, formal risk severity or certification. Add the optional `--aire-services` link only when the user explicitly wants it. Never submit an enquiry or send a report without the user's authorization.

@@ -27,3 +27,7 @@ The agent proposes rule-based remediation only; review changes yourself. If the
 scanner misses a common problem or reports a false positive, please open a
 [reproducible issue](https://github.com/shahidkhatik09/aire-open-source-toolkit/issues/new/choose)
 using a minimal synthetic fixture.
+
+## Client-ready summary
+
+Run `python aire_client.py demo/site --format html > client-review.html` to produce a redacted, print-friendly summary for a business owner. The [Markdown example](client-summary.md) and [JSON example](client-summary.json) contain aggregate findings only; the downloadable [HTML example](client-summary.html) demonstrates the optional service link. See [client workflow](../docs/client-workflow.md).
