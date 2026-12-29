@@ -61,6 +61,25 @@ class CheckTests(unittest.TestCase):
             (self.root / "logo.png").touch()
             self.assertEqual(main([str(self.root), "--json"]), 0)
 
+    def test_area_href_broken_and_valid_local_links(self):
+        (self.root / "target.html").write_text(GOOD)
+        html = (
+            "<!doctype html><html lang='en'><head><title>Map</title>"
+            "<meta name='viewport' content='width=device-width'>"
+            "<meta name='description' content='Map page'></head>"
+            "<body><main><h1>Map</h1>"
+            "<img src='logo.png' alt='Logo' usemap='#m'>"
+            "<map name='m'>"
+            "<area shape='rect' coords='0,0,10,10' href='target.html' alt='Valid'>"
+            "<area shape='rect' coords='10,10,20,20' href='missing.html' alt='Missing'>"
+            "<area shape='rect' coords='20,20,30,30' href='https://example.com' alt='External'>"
+            "</map></main></body></html>"
+        )
+        (self.root / "index.html").write_text(html)
+        (self.root / "logo.png").touch()
+        broken = [f["message"] for f in scan(self.root)["findings"] if f["code"] == "BROKEN_LOCAL"]
+        self.assertEqual(broken, ["Missing local href: missing.html"])
+
 
 if __name__ == "__main__":
     unittest.main()

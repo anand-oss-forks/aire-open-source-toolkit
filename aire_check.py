@@ -187,7 +187,7 @@ def scan(root):
             if page.has_base:
                 continue
             keys = {
-                "a": ("href",), "link": ("href",), "script": ("src",),
+                "a": ("href",), "area": ("href",), "link": ("href",), "script": ("src",),
                 "img": ("src",), "source": ("src",), "video": ("src", "poster"),
                 "audio": ("src",), "iframe": ("src",), "track": ("src",),
             }.get(tag, ())
