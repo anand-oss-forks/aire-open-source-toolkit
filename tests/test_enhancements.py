@@ -67,6 +67,21 @@ class EnhancementTests(unittest.TestCase):
         self.put("index.html", html('<input placeholder="Name"><select aria-labelledby="absent"></select>'))
         self.assertEqual(self.codes(), ["CONTROL_LABEL", "CONTROL_LABEL"])
 
+    def test_empty_explicit_label(self):
+        self.put("index.html", html('<label for="name"> </label><input id="name">'))
+        self.assertEqual(self.codes(), ["CONTROL_LABEL"])
+
+    def test_blank_explicit_label_variants(self):
+        self.put("index.html", html('<label for="a">\t\n</label><input id="a">'
+                                    '<label for="b"></label><input id="b">'))
+        self.assertEqual(self.codes(), ["CONTROL_LABEL", "CONTROL_LABEL"])
+
+    def test_explicit_label_image_alt(self):
+        self.put("icon.png", "x")
+        self.put("index.html", html('<label for="name"><img src="icon.png" alt="Name"></label>'
+                                    '<input id="name">'))
+        self.assertEqual(self.codes(), [])
+
     def test_duplicate_titles(self):
         self.put("one.html", html(title="Home"))
         self.put("two.html", html(title=" home "))
