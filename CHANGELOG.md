@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 — 2026-12-29
+- Added AIRE Agent review-only JSON remediation hints, deterministic finding IDs and before/after baseline comparisons.
+- Added a standalone offline HTML report with search, filters and JSON export.
+- Added agent integration docs and regression tests.
+
 ## 1.1.0 — 2026-12-29
 - Added internal and cross-page fragment checks, duplicate ID/title checks, form-label hints, and more local media references.
 - Added SARIF report output, optional finding-code filtering, and preserved the JSON format.

@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 HTML_SUFFIXES = {".html", ".htm"}
 
 

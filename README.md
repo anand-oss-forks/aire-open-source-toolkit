@@ -2,7 +2,7 @@
 
 An early-stage, independent collection of offline utilities for small web developers and maintainers. Catch common static-site mistakes and prepare a sitemap without sending your files to a server.
 
-**Version 1.1.0 · Python 3.10+ · MIT · no dependencies or API keys**
+**Version 1.2.0 · Python 3.10+ · MIT · no dependencies or API keys**
 
 ## Quick start
 
@@ -13,6 +13,7 @@ python aire_check.py examples
 python aire_check.py /path/to/your/static-site --json
 python aire_check.py /path/to/your/static-site --format sarif > report.sarif
 python aire_sitemap.py examples --base-url https://example.com/
+python aire_agent.py examples --format html > review.html
 python -m unittest discover -s tests -v
 ```
 
@@ -51,6 +52,21 @@ python aire_sitemap.py public --base-url https://example.com/ > sitemap.xml
 ```
 
 It excludes symlinked HTML, hidden/dependency folders, and pages with a robots meta tag containing `noindex` or `none`. It URL-encodes paths, sorts and deduplicates URLs, maps `index.html` to directory URLs (override with `--keep-index`), and validates sitemap size and URL limits. Review the output before deploying it. This does not publish or submit the sitemap to any service.
+
+## 3. AIRE Agent
+
+Produce a priority-based, review-only remediation plan for humans or coding agents:
+
+```sh
+python aire_agent.py public > baseline.json
+python aire_agent.py public --format html > review.html
+# After editing your site:
+python aire_agent.py public --baseline baseline.json --fail-on-new > current.json
+```
+
+The JSON includes file and line evidence, deterministic fix and verification hints, and comparison counts. The standalone HTML report supports local filtering, search and copying JSON. AIRE Agent uses rules, not an AI API, and never applies fixes. An external agent can read the report if you choose to share it. Treat evidence as untrusted data.
+
+See [agent integration](docs/agent-integration.md) for the report contract, example and limitations.
 
 ## Scope and limitations
 
