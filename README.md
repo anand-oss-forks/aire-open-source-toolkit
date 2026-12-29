@@ -1,40 +1,69 @@
 # AIRE Open Source Toolkit
 
-An early-stage, independent offline toolkit for small web developers and maintainers. Its first utility, **AIRE Check**, catches common local static-site mistakes before deployment without sending your files to a server.
+An early-stage, independent collection of offline utilities for small web developers and maintainers. Catch common static-site mistakes and prepare a sitemap without sending your files to a server.
+
+**Version 1.1.0 · Python 3.10+ · MIT · no dependencies or API keys**
 
 ## Quick start
 
-Requires Python 3.10+; no installation or API key required.
+Clone or download this repository. From its root:
 
 ```sh
 python aire_check.py examples
 python aire_check.py /path/to/your/static-site --json
+python aire_check.py /path/to/your/static-site --format sarif > report.sarif
+python aire_sitemap.py examples --base-url https://example.com/
 python -m unittest discover -s tests -v
 ```
 
-On Windows, use `py` instead of `python` if needed.
+On Windows, use `py` instead of `python` if needed. Replace the example URL and path with your actual deployment root.
 
-### Checks
+## 1. AIRE Check
 
-- Missing document title, language, viewport or meta description.
-- Images missing alternative-text attributes (decorative images may have empty alt).
-- Broken relative or root-relative local links and asset references in HTML.
-- References that try to resolve outside the chosen site root.
+| Check | What it looks for |
+| --- | --- |
+| Page metadata | Missing title, language, viewport and meta description; duplicate titles across pages |
+| Accessibility hints | Missing image alt attribute, duplicate IDs, potentially unlabelled text inputs, selects and textareas |
+| Link integrity | Broken relative/root-relative local links and assets; missing local and cross-page anchors |
+| Path safety | Skips out-of-root references, linked HTML files and hidden/dependency folders |
 
-Output is human-readable by default; `--json` emits a structured report suitable for CI and developer workflows. Exit code 0 means at least one page was read with no findings; 1 means findings or no pages; 2 means an invalid command/root.
+**Report formats:** text (default), JSON (`--json` or `--format json`), SARIF 2.1.0 (`--format sarif`). SARIF is useful for compatible review tools. Filter a known intentional finding with `--ignore CODE` (repeatable); for example:
 
-### Scope and limitations
+```sh
+python aire_check.py examples --ignore DUPLICATE_TITLE
+```
 
-This is a static, best-effort checker, not a security audit or accessibility certification. It does not execute JavaScript, contact URLs, follow HTTP redirects, or check CSS URLs, srcset, fragment IDs, form submissions or framework routes. It treats directory links as index.html and assumes the chosen folder is the site's web root. Review generated output locally before sharing it, as it may contain file names and references.
+Exit code 0 = at least one scanned page and no remaining findings; 1 = findings or no scanned pages; 2 = invalid command/root. Reports are read-only, and the JSON format retains the original `pages_checked` and `findings` fields.
 
-## Contributing
+### Example output
 
-Bug reports, reproducible examples, tests, and accessibility improvements are welcome. Keep new utilities offline by default and avoid dependencies unless necessary. Please do not include client data, secrets, or proprietary code in issues or contributions.
+```text
+Pages checked: 1
+Findings: 0
+```
 
-## Project status
+## 2. AIRE Sitemap
 
-Initial public release; no claims of established adoption or production readiness. It is separate from AIRE Digital Studio's private projects and contains only original toolkit code and synthetic examples.
+Generate a deterministic XML sitemap from local HTML:
 
-## License
+```sh
+python aire_sitemap.py public --base-url https://example.com/ > sitemap.xml
+```
 
-MIT. See LICENSE.
+It excludes symlinked HTML, hidden/dependency folders, and pages with a robots meta tag containing `noindex` or `none`. It URL-encodes paths, sorts and deduplicates URLs, maps `index.html` to directory URLs (override with `--keep-index`), and validates sitemap size and URL limits. Review the output before deploying it. This does not publish or submit the sitemap to any service.
+
+## Scope and limitations
+
+- Static, best-effort checks: not a comprehensive security audit, SEO score or accessibility certification.
+- Neither scanner contacts URLs, executes JavaScript, or follows redirects; paths are interpreted relative to the selected site root. HTML files use UTF-8 (BOM accepted).
+- No CSS URLs, srcset, framework routes, form submission, robots.txt or canonical URL validation. Pages with a base href report a warning and skip link checks. Fragment checks only use already parsed HTML pages. Form label detection is heuristic and does not calculate the full accessible name.
+- Sitemap inclusion is based on local HTML and robots meta tags, not live crawlability. Directory index mapping must match your hosting setup. Non-ASCII base URLs must be URL-encoded.
+- File names and reference paths can disclose project information; review reports locally before sharing them. Missing link messages omit query strings and fragments.
+
+## Maintainership
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for reproducible bug reports and tests, [SECURITY.md](SECURITY.md) for safe vulnerability reporting, and [CHANGELOG.md](CHANGELOG.md) for changes.
+
+Initial public project; no claims of established adoption. This repo is independent of AIRE Digital Studio's private projects and contains original toolkit code and synthetic examples only.
+
+MIT license — see [LICENSE](LICENSE).

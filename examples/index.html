@@ -7,8 +7,13 @@
   <title>AIRE Check example</title>
 </head>
 <body>
-  <main><h1>AIRE Check example</h1><p>Try the offline static-site checker on this folder.</p>
-    <a href="index.html">Example home</a>
+  <main><h1 id="overview">AIRE Check example</h1>
+    <p>Try the offline static-site checker on this folder.</p>
+    <nav aria-label="Example pages"><a href="#overview">Overview</a> <a href="guide.html#usage">Usage guide</a></nav>
+    <form>
+      <label for="name">Example name</label>
+      <input id="name" name="name" type="text" autocomplete="name">
+    </form>
   </main>
 </body>
 </html>

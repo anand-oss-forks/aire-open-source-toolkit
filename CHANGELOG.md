@@ -1,0 +1,11 @@
+# Changelog
+
+## 1.1.0 — 2026-12-29
+- Added internal and cross-page fragment checks, duplicate ID/title checks, form-label hints, and more local media references.
+- Added SARIF report output, optional finding-code filtering, and preserved the JSON format.
+- Added the deterministic offline XML sitemap utility.
+- Improved local path handling, UTF-8 BOM support and ignored hidden/dependency directories. Broken-link messages exclude URL query strings and fragments.
+- Added regression tests, documentation and a public-repository CI workflow.
+
+## 1.0.0 — 2026-12-29
+- Initial offline HTML metadata, image alt, and local-link checks with JSON reports and tests.
