@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 — 2026-12-29
+- Added AIRE Client: offline aggregate-only HTML, Markdown and JSON review briefs.
+- Added suggested remediation scope and baseline comparison counts without scan-derived file paths, evidence or finding IDs.
+- Added optional professional-services link, off by default, and a documented client review workflow.
+- Added synthetic client-report examples and privacy / output regression tests.
+
 ## 1.2.0 — 2026-12-29
 - Added AIRE Agent review-only JSON remediation hints, deterministic finding IDs and before/after baseline comparisons.
 - Added a standalone offline HTML report with search, filters and JSON export.

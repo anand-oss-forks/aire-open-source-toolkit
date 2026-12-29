@@ -4,9 +4,9 @@
 
 [![Offline toolkit tests](https://github.com/shahidkhatik09/aire-open-source-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/shahidkhatik09/aire-open-source-toolkit/actions/workflows/ci.yml)
 
-**Version 1.2.0 · Python 3.10+ · MIT · no dependencies or API keys**
+**Version 1.3.0 · Python 3.10+ · MIT · no dependencies or API keys**
 
-[Try the demo](demo/README.md) · [Report a bug](https://github.com/shahidkhatik09/aire-open-source-toolkit/issues/new/choose) · [Contribute](CONTRIBUTING.md)
+[Try the demo](demo/README.md) · [Client review workflow](docs/client-workflow.md) · [Report a bug](https://github.com/shahidkhatik09/aire-open-source-toolkit/issues/new/choose) · [Contribute](CONTRIBUTING.md)
 
 ## Quick start
 
@@ -25,6 +25,7 @@ python aire_check.py /path/to/your/static-site --json
 python aire_check.py /path/to/your/static-site --format sarif > report.sarif
 python aire_sitemap.py examples --base-url https://example.com/
 python aire_agent.py examples --format html > review.html
+python aire_client.py demo/site --format html > client-review.html
 python -m unittest discover -s tests -v
 ```
 
@@ -79,6 +80,21 @@ The JSON includes file and line evidence, deterministic fix and verification hin
 
 See [agent integration](docs/agent-integration.md) for the report contract, example and limitations.
 
+## 4. AIRE Client
+
+Generate a client-ready, aggregate-only review brief without sharing detailed findings or private site paths:
+
+```sh
+python aire_client.py /path/to/your/static-site --format html > client-review.html
+python aire_client.py /path/to/your/static-site --format markdown
+# Optional: compare against a previous detailed Agent report, kept local
+python aire_client.py /path/to/your/static-site --baseline baseline.json --format html > final-review.html
+```
+
+The brief includes tested page counts, grouped findings, rule-based priorities, suggested work and optional before/after counts. It does not estimate business impact, revenue or formal severity. It contains no scan-derived filenames, URLs, raw evidence or identifiers; review aggregate counts before sharing. Use the detailed Agent report privately to investigate issues.
+
+See the [client review workflow](docs/client-workflow.md) and [synthetic sample](demo/client-summary.md). The default brief is unbranded by service providers and has no sales link. An optional `--aire-services` flag adds a normal website link to AIRE Digital Studio, with no tracking, automatic transmission or payment.
+
 ## Scope and limitations
 
 - Static, best-effort checks: not a comprehensive security audit, SEO score or accessibility certification.
@@ -92,6 +108,10 @@ See [agent integration](docs/agent-integration.md) for the report contract, exam
 - **Web developers:** scan a local static site before deployment. See the [reproducible demo](demo/README.md) and [sample report](demo/report.json).
 - **Coding agents:** consume structured evidence and compare a baseline; review suggested fixes before applying them.
 - **Contributors:** browse [open issues](https://github.com/shahidkhatik09/aire-open-source-toolkit/issues) for scoped tasks or file a minimal reproducible example. Feedback on missed findings and false positives is especially useful.
+
+## Optional professional services
+
+Need custom website development, a scoped review, or help implementing fixes? [AIRE Digital Studio services](docs/services.md) are separate optional paid engagements. All toolkit features remain free and open source, and public issue reporting never requires a purchase.
 
 ## Maintainership
 
