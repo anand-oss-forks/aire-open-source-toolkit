@@ -1,12 +1,23 @@
 # AIRE Open Source Toolkit
 
-An early-stage, independent collection of offline utilities for small web developers and maintainers. Catch common static-site mistakes and prepare a sitemap without sending your files to a server.
+**Offline static-site quality checker, sitemap generator, and coding-agent review toolkit.** Catch broken links, accessibility hints and metadata problems; produce structured remediation evidence without sending your source files to a server. AIRE is an early-stage independent open-source project for small web teams, students and maintainers.
+
+[![Offline toolkit tests](https://github.com/shahidkhatik09/aire-open-source-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/shahidkhatik09/aire-open-source-toolkit/actions/workflows/ci.yml)
 
 **Version 1.2.0 · Python 3.10+ · MIT · no dependencies or API keys**
 
+[Try the demo](demo/README.md) · [Report a bug](https://github.com/shahidkhatik09/aire-open-source-toolkit/issues/new/choose) · [Contribute](CONTRIBUTING.md)
+
 ## Quick start
 
-Clone or download this repository. From its root:
+Clone or download this repository.
+
+```sh
+git clone https://github.com/shahidkhatik09/aire-open-source-toolkit.git
+cd aire-open-source-toolkit
+```
+
+From its root:
 
 ```sh
 python aire_check.py examples
@@ -39,7 +50,7 @@ Exit code 0 = at least one scanned page and no remaining findings; 1 = findings 
 ### Example output
 
 ```text
-Pages checked: 1
+Pages checked: 2
 Findings: 0
 ```
 
@@ -75,6 +86,12 @@ See [agent integration](docs/agent-integration.md) for the report contract, exam
 - No CSS URLs, srcset, framework routes, form submission, robots.txt or canonical URL validation. Pages with a base href report a warning and skip link checks. Fragment checks only use already parsed HTML pages. Form label detection is heuristic and does not calculate the full accessible name.
 - Sitemap inclusion is based on local HTML and robots meta tags, not live crawlability. Directory index mapping must match your hosting setup. Non-ASCII base URLs must be URL-encoded.
 - File names and reference paths can disclose project information; review reports locally before sharing them. Missing link messages omit query strings and fragments.
+
+## Try it, review it, contribute
+
+- **Web developers:** scan a local static site before deployment. See the [reproducible demo](demo/README.md) and [sample report](demo/report.json).
+- **Coding agents:** consume structured evidence and compare a baseline; review suggested fixes before applying them.
+- **Contributors:** browse [open issues](https://github.com/shahidkhatik09/aire-open-source-toolkit/issues) for scoped tasks or file a minimal reproducible example. Feedback on missed findings and false positives is especially useful.
 
 ## Maintainership
 

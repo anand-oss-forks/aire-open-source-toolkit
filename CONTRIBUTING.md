@@ -9,4 +9,4 @@ Thanks for considering a contribution. The goal is a small, readable toolkit for
 
 Keep Python 3.10 compatibility, avoid unnecessary dependencies and network requests, and prefer explicit limitations over misleading guarantees. Be respectful and discuss substantial changes before implementing them.
 
-Ideas for future contributions: CSS URL checking, better accessible-name heuristics, and testing against diverse hosting conventions. These are proposals, not completed features.
+Start with [good first issues](https://github.com/shahidkhatik09/aire-open-source-toolkit/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22), or [try the synthetic demo](demo/README.md) and report a false positive or missed check. Ideas for future contributions include CSS URL checking, better accessible-name heuristics, and testing against diverse hosting conventions. These are proposals, not completed features. Please follow our [community expectations](CODE_OF_CONDUCT.md).
