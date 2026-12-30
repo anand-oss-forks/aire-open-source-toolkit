@@ -166,6 +166,12 @@ def main(argv=None):
     ver.add_argument("--target", action="append", default=[], help="Baseline group ID; repeatable")
     rep = subs.add_parser("replay", help="Run a synthetic single-page regression case")
     rep.add_argument("case")
+    for command in ("plan", "apply"):
+        fix = subs.add_parser(command, help="Preview safe repairs" if command == "plan" else "Create verified repaired copy")
+        fix.add_argument("root")
+        fix.add_argument("--language", help="Explicit document language, e.g. en or hi-IN")
+        if command == "apply":
+            fix.add_argument("--output", required=True, help="New sibling staging directory; never overwrites source")
     args = parser.parse_args(argv)
     try:
         if args.command == "capture":
@@ -173,6 +179,14 @@ def main(argv=None):
             success = bool(result["pages_checked"]) and not result["blocking_findings"]
         elif args.command == "verify":
             result = verify(args.root, read_json(args.baseline), args.target)
+            success = result["passed"]
+        elif args.command == "plan":
+            from aire_autofix import plan
+            result = plan(args.root, args.language)
+            success = True
+        elif args.command == "apply":
+            from aire_autofix import apply
+            result = apply(args.root, args.output, args.language)
             success = result["passed"]
         else:
             result = replay(read_json(args.case, MAX_CASE_HTML * 6))

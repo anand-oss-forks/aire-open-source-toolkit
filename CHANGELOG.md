@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- Added AIRE Repair baseline capture, selected-target verification and synthetic replay.
+- Added conservative, offline automatic static-HTML repair plans and verified local staging copies; no original files overwritten.
+- Added a synthetic repair demo and optional scoped service workflow.
+
 ## 1.3.0 — 2026-12-29
 - Added AIRE Client: offline aggregate-only HTML, Markdown and JSON review briefs.
 - Added suggested remediation scope and baseline comparison counts without scan-derived file paths, evidence or finding IDs.
