@@ -31,6 +31,8 @@ class Page(HTMLParser):
         self._label_stack = []
         self.nonempty_label_fors = set()
         self.wrapped_controls = set()
+        self.label_stack = []
+        self.explicit_label_text = {}
 
     def handle_starttag(self, tag, attrs):
         attr_dict = dict(attrs)
@@ -40,8 +42,14 @@ class Page(HTMLParser):
         if tag == "label":
             self.label_depth += 1
             self._label_stack.append([attr_dict.get("for"), []])
+            self.label_stack.append([dict(attrs).get("for"), []])
         elif tag in {"input", "select", "textarea"} and self.label_depth:
             self.wrapped_controls.add(len(self.tags) - 1)
+        if tag == "img" and self.label_stack:
+            alt = (dict(attrs).get("alt") or "").strip()
+            if alt:
+                for entry in self.label_stack:
+                    entry[1].append(alt)
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
@@ -56,12 +64,22 @@ class Page(HTMLParser):
                 for_id, parts = self._label_stack.pop()
                 if for_id and "".join(parts).strip():
                     self.nonempty_label_fors.add(for_id)
+            if self.label_stack:
+                for_value, parts = self.label_stack.pop()
+                if for_value:
+                    text = "".join(parts).strip()
+                    if text:
+                        self.explicit_label_text[for_value] = (
+                            self.explicit_label_text.get(for_value, "") + " " + text
+                        ).strip()
 
     def handle_data(self, data):
         if self.in_title:
             self.title.append(data)
         if self._label_stack:
             self._label_stack[-1][1].append(data)
+        for entry in self.label_stack:
+            entry[1].append(data)
 
     @property
     def ids(self):
@@ -172,6 +190,8 @@ def scan(root):
         if page.has_base:
             add(file, "BASE_UNSUPPORTED", "Page uses a base URL; local URL checks skipped")
         associated_labels = page.nonempty_label_fors
+        associated_labels = {for_value for for_value, text in page.explicit_label_text.items()
+                             if text.strip()}
         page_ids = page.ids
         seen_ids = set()
         for index, (tag, attrs, line) in enumerate(page.tags):

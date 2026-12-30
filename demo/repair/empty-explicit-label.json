@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0",
+  "generator": "aire-repair-case",
+  "html": "<!doctype html><html lang='en'><head><title>Demo</title><meta name='viewport' content='width=device-width'><meta name='description' content='Synthetic example'></head><body><label for='name'> </label><input id='name'></body></html>",
+  "expected_counts": {"CONTROL_LABEL": 1}
+}
