@@ -95,6 +95,20 @@ The brief includes tested page counts, grouped findings, rule-based priorities, 
 
 See the [client review workflow](docs/client-workflow.md) and [synthetic sample](demo/client-summary.md). The default brief is unbranded by service providers and has no sales link. An optional `--aire-services` flag adds a normal website link to AIRE Digital Studio, with no tracking, automatic transmission or payment.
 
+## 5. AIRE Repair — safe automatic local repairs
+
+Automatically plan a missing viewport declaration, an explicitly supplied document language, and uniquely case-correctable local anchor links. Apply only to a new local staging directory; the original remains untouched. Existing metadata, uncertain cases, and unknown bugs remain for review. No model or network API is required.
+
+```sh
+python aire_repair.py plan demo/repair/site --language en
+python aire_repair.py apply demo/repair/site --language en --output repair-preview
+python aire_repair.py capture examples > repair-baseline.json
+python aire_repair.py verify examples repair-baseline.json
+python aire_repair.py replay demo/repair/empty-explicit-label.json
+```
+
+The synthetic replay for issue #1 now passes with the merged label fix. The apply command verifies selected finding groups, rejects newly introduced or increased findings, and only publishes a local copy if verification passes. Keep reports and previews private. Manually review any preview before deployment. See the [repair workflow](docs/repair-workflow.md) for the exact supported cases and limits.
+
 ## Scope and limitations
 
 - Static, best-effort checks: not a comprehensive security audit, SEO score or accessibility certification.
@@ -111,7 +125,7 @@ See the [client review workflow](docs/client-workflow.md) and [synthetic sample]
 
 ## Optional professional services
 
-Need custom website development, a scoped review, or help implementing fixes? [AIRE Digital Studio services](docs/services.md) are separate optional paid engagements. All toolkit features remain free and open source, and public issue reporting never requires a purchase.
+Need a website audit, a verified repair preview, a custom website, or help with automation? [AIRE Digital Studio services](docs/services.md) are separate optional paid engagements. All toolkit features remain free and open source, and public issue reporting never requires a purchase.
 
 ## Maintainership
 
